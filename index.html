@@ -158,7 +158,8 @@ function speakLines(passage,style='story'){
   if(choice!==-1){if(choice===0)playStoryClips(['listen'],passage,style);else stop();return}
   const file=narrationFiles[String(i)];
   if(!file){stop();if(narr)narrationUnavailable(i===22?'This alternate adventure is ready to read. Its original voice recording is coming soon.':undefined);return}
-  const files=i===2?['gloom-title',file]:[file];
+  const titleFiles={0:'title-opening',2:'title-gloom',4:'title-golden-thread',6:'title-miracle',8:'title-kindness',10:'title-years',12:'title-heart-cold',16:'title-kindness-returns',18:'title-until-next-christmas'};
+  const files=titleFiles[i]?[titleFiles[i],file]:[file];
   if(i===6)files.push(narrationFiles['7']);
   if(i===4&&branch&&goldenSelection===0)files.push('listen');
   playStoryClips(files,passage,style);
